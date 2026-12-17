@@ -1,0 +1,804 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#09090B">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/contentRoot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="32dp">
+
+            <!-- ============ TOP BAR ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/brandGroup"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp">
+
+                    <id.avanzamid.companion.ui.ToyotaMarkView
+                        android:layout_width="26dp"
+                        android:layout_height="18dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="Avanza MID"
+                        android:textColor="#F4F4F5"
+                        android:textSize="18sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:background="@drawable/bg_pill_status"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="12dp">
+
+                    <View
+                        android:id="@+id/vStatusDot"
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:background="@drawable/bg_dot_status" />
+
+                    <TextView
+                        android:id="@+id/tvConnectionBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="Nonaktif"
+                        android:textColor="#D4D4D8"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ============ PERMISSION CALLOUT ============ -->
+            <LinearLayout
+                android:id="@+id/cardPermissions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="20dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Izin diperlukan"
+                    android:textColor="#F4F4F5"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/tvPermissionInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="Aplikasi butuh akses Bluetooth, lokasi, dan notifikasi untuk terhubung ke dashboard."
+                    android:textColor="#A1A1AA"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnGrantPermissions"
+                    style="?android:attr/borderlessButtonStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_btn_primary"
+                    android:fontFamily="sans-serif-medium"
+                    android:stateListAnimator="@null"
+                    android:text="Berikan Izin"
+                    android:textAllCaps="false"
+                    android:textColor="#09090B"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <!-- ============ KONEKSI ============ -->
+            <TextView
+                style="@style/MidSectionLabel"
+                android:text="KONEKSI" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:id="@+id/tvDeviceName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Belum terhubung"
+                    android:textColor="#F4F4F5"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/tvStatusNote"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="Ketuk Hubungkan untuk mencari dashboard."
+                    android:textColor="#A1A1AA"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout style="@style/MidMetricTile">
+                        <TextView style="@style/MidMetricLabel" android:text="Pairing" />
+                        <TextView android:id="@+id/tvMetricBond" style="@style/MidMetricValue" android:text="—" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/MidMetricTile"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp">
+                        <TextView style="@style/MidMetricLabel" android:text="MTU" />
+                        <TextView android:id="@+id/tvMetricMtu" style="@style/MidMetricValue" android:text="—" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/MidMetricTile">
+                        <TextView style="@style/MidMetricLabel" android:text="Notifikasi" />
+                        <TextView android:id="@+id/tvMetricChannel" style="@style/MidMetricValue" android:text="—" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnConnectionToggle"
+                    style="?android:attr/borderlessButtonStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="18dp"
+                    android:background="@drawable/bg_btn_primary"
+                    android:fontFamily="sans-serif-medium"
+                    android:stateListAnimator="@null"
+                    android:text="Hubungkan"
+                    android:textAllCaps="false"
+                    android:textColor="#09090B"
+                    android:textSize="15sp" />
+
+                <LinearLayout
+                    android:id="@+id/groupDevices"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <View style="@style/MidDivider" android:layout_marginTop="18dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="Perangkat ditemukan"
+                        android:textColor="#71717A"
+                        android:textSize="12sp" />
+
+                    <LinearLayout
+                        android:id="@+id/containerDevices"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ============ MESIN & BLACK BOX (Tahap 10 / Fase 2.2) ============ -->
+            <TextView
+                style="@style/MidSectionLabel"
+                android:text="MESIN &amp; BLACK BOX" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView style="@style/MidMetricLabel" android:text="Suhu mesin" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:baselineAligned="true"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvEngineTempValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-light"
+                                android:fontFeatureSettings="tnum"
+                                android:includeFontPadding="false"
+                                android:text="—"
+                                android:textColor="#F4F4F5"
+                                android:textSize="44sp" />
+
+                            <TextView
+                                android:id="@+id/tvEngineTempUnit"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:text="°C"
+                                android:textColor="#71717A"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="end"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvEngineStatusBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="Menunggu data"
+                            android:textColor="#71717A"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tvEngineMaxValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFeatureSettings="tnum"
+                            android:text="Maks —"
+                            android:textColor="#A1A1AA"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout style="@style/MidMetricTile">
+                        <TextView style="@style/MidMetricLabel" android:text="Kabin" />
+                        <TextView android:id="@+id/tvCabinTemp" style="@style/MidMetricValue" android:text="—" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/MidMetricTile"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp">
+                        <TextView style="@style/MidMetricLabel" android:text="RH · Embun" />
+                        <TextView android:id="@+id/tvCabinHumDew" style="@style/MidMetricValue" android:text="—" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/MidMetricTile">
+                        <TextView style="@style/MidMetricLabel" android:text="Jarak oli" />
+                        <TextView android:id="@+id/tvOilDistance" style="@style/MidMetricValue" android:text="—" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    style="@style/MidDivider"
+                    android:layout_marginTop="18dp"
+                    android:layout_marginBottom="14dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvChartTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Kurva suhu · Live"
+                        android:textColor="#E4E4E7"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tvChartStats"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:fontFeatureSettings="tnum"
+                        android:text="Belum ada sampel"
+                        android:textColor="#71717A"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <id.avanzamid.companion.ui.EngineTempChartView
+                    android:id="@+id/chartEngineTemp"
+                    android:layout_width="match_parent"
+                    android:layout_height="152dp"
+                    android:layout_marginTop="10dp" />
+
+                <TextView
+                    android:id="@+id/tvChartInspect"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFeatureSettings="tnum"
+                    android:text="Rekaman Black Box tersimpan otomatis setiap selesai berkendara."
+                    android:textColor="#71717A"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnCycleTrips"
+                        style="@style/MidTonalButton"
+                        android:text="Riwayat (0)" />
+
+                    <Button
+                        android:id="@+id/btnDemoChart"
+                        style="@style/MidTonalButton"
+                        android:layout_marginStart="8dp"
+                        android:text="Simulasi kurva" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ============ PERJALANAN (Tahap 8) ============ -->
+            <TextView
+                style="@style/MidSectionLabel"
+                android:text="PERJALANAN" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="bottom"
+                    android:orientation="horizontal"
+                    android:paddingTop="18dp"
+                    android:paddingBottom="18dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView style="@style/MidMetricLabel" android:text="Kecepatan" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:baselineAligned="true"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvSpeedValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-light"
+                                android:fontFeatureSettings="tnum"
+                                android:includeFontPadding="false"
+                                android:text="0"
+                                android:textColor="#F4F4F5"
+                                android:textSize="44sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:text="km/j"
+                                android:textColor="#71717A"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="end"
+                        android:orientation="vertical">
+
+                        <TextView style="@style/MidMetricLabel" android:text="Trip sesi ini" />
+
+                        <TextView
+                            android:id="@+id/tvTripValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="sans-serif-medium"
+                            android:fontFeatureSettings="tnum"
+                            android:text="0,0 km"
+                            android:textColor="#E4E4E7"
+                            android:textSize="18sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View style="@style/MidDivider" />
+
+                <LinearLayout style="@style/MidKeyValueRow">
+                    <TextView style="@style/MidKeyLabel" android:text="GPS" />
+                    <TextView android:id="@+id/tvGpsStatus" style="@style/MidKeyValue" android:text="Nonaktif" />
+                </LinearLayout>
+
+                <View style="@style/MidDivider" />
+
+                <LinearLayout style="@style/MidKeyValueRow">
+                    <TextView style="@style/MidKeyLabel" android:text="Jam dashboard" />
+                    <TextView android:id="@+id/tvClockStatus" style="@style/MidKeyValue" android:text="Belum disinkronkan" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ============ NAVIGASI (Tahap 9 / Fase 2.1) ============ -->
+            <TextView
+                style="@style/MidSectionLabel"
+                android:text="NAVIGASI" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="18dp"
+                    android:paddingBottom="18dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvNavDirection"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:ellipsize="end"
+                            android:fontFamily="sans-serif-medium"
+                            android:maxLines="1"
+                            android:text="Tidak ada rute aktif"
+                            android:textColor="#F4F4F5"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/tvNavEta"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:fontFeatureSettings="tnum"
+                            android:text="Siaga"
+                            android:textColor="#71717A"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvNavStreet"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:text="Mulai navigasi di Google Maps untuk menampilkan arah belokan di OLED."
+                        android:textColor="#A1A1AA"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <View style="@style/MidDivider" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="18dp">
+
+                    <Button
+                        android:id="@+id/btnSimNav"
+                        style="@style/MidTonalButton"
+                        android:text="Uji arah di OLED" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ============ MUSIK (Tahap 8) ============ -->
+            <TextView
+                style="@style/MidSectionLabel"
+                android:text="MUSIK" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:id="@+id/tvMusicTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                    android:text="Tidak ada yang diputar"
+                    android:textColor="#F4F4F5"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/tvMusicArtist"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Judul dan artis tampil di dashboard"
+                    android:textColor="#A1A1AA"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnMusicAccess"
+                    style="?android:attr/borderlessButtonStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_btn_secondary"
+                    android:fontFamily="sans-serif-medium"
+                    android:stateListAnimator="@null"
+                    android:text="Izinkan akses notifikasi"
+                    android:textAllCaps="false"
+                    android:textColor="#E4E4E7"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- ============ PERINGATAN ============ -->
+            <TextView
+                style="@style/MidSectionLabel"
+                android:text="PERINGATAN" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="18dp"
+                    android:paddingBottom="18dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvLastAlertTitle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:ellipsize="end"
+                            android:fontFamily="sans-serif-medium"
+                            android:maxLines="1"
+                            android:text="Tidak ada peringatan"
+                            android:textColor="#F4F4F5"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/tvLastAlertTime"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:fontFeatureSettings="tnum"
+                            android:text=""
+                            android:textColor="#71717A"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvLastAlertSpeech"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:lineSpacingExtra="2dp"
+                        android:text="Kondisi mesin akan dipantau selama terhubung."
+                        android:textColor="#A1A1AA"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <View style="@style/MidDivider" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Total peringatan sesi ini"
+                        android:textColor="#A1A1AA"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tvAlertCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:fontFeatureSettings="tnum"
+                        android:text="0"
+                        android:textColor="#F4F4F5"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ============ SUARA ============ -->
+            <TextView
+                style="@style/MidSectionLabel"
+                android:text="SUARA" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="18dp"
+                    android:paddingBottom="18dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="Peringatan suara"
+                            android:textColor="#F4F4F5"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/tvTtsBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="Menyiapkan"
+                            android:textColor="#71717A"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvTtsStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Bahasa Indonesia · Musik diredam otomatis"
+                        android:textColor="#A1A1AA"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <View style="@style/MidDivider" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="18dp">
+
+                    <Button
+                        android:id="@+id/btnTestVoiceGeneral"
+                        style="@style/MidTonalButton"
+                        android:text="Uji suara" />
+
+                    <Button
+                        android:id="@+id/btnTestEngHot"
+                        style="@style/MidTonalButton"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:text="Suhu panas" />
+
+                    <Button
+                        android:id="@+id/btnTestOverheat"
+                        style="@style/MidTonalButton"
+                        android:text="Overheat" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvFooter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:gravity="center"
+                android:text="Toyota Avanza 2012 · Car MID"
+                android:textColor="#3F3F46"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <id.avanzamid.companion.ui.ToyotaSplashView
+        android:id="@+id/toyotaSplashView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+</FrameLayout>

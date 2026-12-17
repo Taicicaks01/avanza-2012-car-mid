@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Emblem Toyota presisi di safe-zone adaptive icon (x=28..80, y=37..71) -->
+    <!-- Cincin luar variabel (tebal horizontal, ramping vertikal) -->
+    <path
+        android:fillColor="#F4F4F5"
+        android:fillType="evenOdd"
+        android:pathData="M54,37.5 A26,16.5 0 1,1 53.99,37.5 Z M54,40.2 A21.6,13.8 0 1,0 54.01,40.2 Z" />
+    <!-- Cincin vertikal tengah -->
+    <path
+        android:fillColor="#F4F4F5"
+        android:fillType="evenOdd"
+        android:pathData="M54,38.5 A8.0,15.5 0 1,1 53.99,38.5 Z M54,41.6 A4.3,12.4 0 1,0 54.01,41.6 Z" />
+    <!-- Cincin horizontal atas ('T') -->
+    <path
+        android:fillColor="#F4F4F5"
+        android:fillType="evenOdd"
+        android:pathData="M54,40.3 A18.5,7.3 0 1,1 53.99,40.3 Z M54,43.3 A14.0,4.5 0 1,0 54.01,43.3 Z" />
+</vector>
